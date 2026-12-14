@@ -1,7 +1,7 @@
 name: Release
 on:
-  release:
-    types: [published]
+  push:
+    branches: [tmp-ci-run]
 permissions:
   contents: read
 jobs:
@@ -29,9 +29,6 @@ jobs:
     name: Deploy packages to test.pypi.org
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment:
-      name: test.pypi.org
-      url: https://test.pypi.org/project/pysen/
     needs: build
     steps:
     - name: Download artifacts
@@ -40,6 +37,7 @@ jobs:
         name: packages
         path: dist/
     - name: Publish a Python distribution to test.pypi.org
+      if: false
       uses: pypa/gh-action-pypi-publish@v1.14.3
       with:
         user: __token__
@@ -49,9 +47,6 @@ jobs:
     name: Deploy packages to pypi.org
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment:
-      name: pypi.org
-      url: https://pypi.org/project/pysen/
     needs: [build, deploy-testpypi]
     steps:
     - name: Download artifacts
@@ -60,6 +55,7 @@ jobs:
         name: packages
         path: dist/
     - name: Publish a Python distribution to pypi.org
+      if: false
       uses: pypa/gh-action-pypi-publish@v1.14.3
       with:
         user: __token__
